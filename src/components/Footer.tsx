@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
+import { CopyrightYear } from "./CopyrightYear";
 import { COLLECTIONS, buildWhatsAppUrl } from "@/data/collections";
 
 export function Footer() {
@@ -13,8 +14,8 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/15">
           <div className="md:col-span-5 space-y-6">
-            <BrandLogo variant="light" size="md" />
-            <a className="inline-block text-sm text-white/75 hover:text-white" href="https://www.instagram.com/charolamode/" target="_blank" rel="noopener noreferrer">Instagram · @charolamode</a>
+            <div className="footer-identity"><BrandLogo variant="light" size="md" /></div>
+            <a className="footer-instagram text-sm text-white/75 hover:text-white" href="https://www.instagram.com/charolamode/" target="_blank" rel="noopener noreferrer">Instagram · @charolamode</a>
             <p className="font-serif text-xl md:text-2xl font-light text-white/85 max-w-sm leading-relaxed">
               Moda creativa y alta costura de autor. Cada pieza nace de una
               entrevista privada y un trabajo artesanal a medida.
@@ -67,14 +68,17 @@ export function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/50 tracking-wide">
-          <p>© 2026 CHAROLAMODE.</p>
+          <p>© <CopyrightYear /> CHAROLAMODE</p>
           <p className="uppercase tracking-[0.2em] text-[10px] text-[#B69B74]/80">
             Atención Exclusiva con Cita Previa
           </p>
         </div>
+        <p className="footer-credits">Powered by <a href="https://www.instagram.com/hhhestudios/" target="_blank" rel="noopener noreferrer">HHHESTUDIOS</a> / Desingned by <a href="https://www.instagram.com/hydra_rosario/" target="_blank" rel="noopener noreferrer">HydraRosario</a></p>
       </div>
     </footer>
   );
 }
+
+
 
 

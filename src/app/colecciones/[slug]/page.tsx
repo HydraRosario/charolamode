@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { LookbookClient } from "@/components/LookbookClient";
+import { DressGallery } from "@/components/DressGallery";
 import {
   COLLECTIONS,
   getCollectionBySlug,
@@ -58,10 +58,11 @@ export default async function CollectionPage({
           </div>
         </header>
 
-        <LookbookClient collection={collection} />
+        <DressGallery collection={collection} />
       </main>
 
       <Footer />
     </div>
   );
 }
+

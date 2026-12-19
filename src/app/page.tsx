@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { EditorialHero } from "@/components/EditorialHero";
 import { PrivateSalonSection } from "@/components/PrivateSalonSection";
 import { ATELIER_IMAGES } from "@/data/collections";
-import { CollectionExhibit } from "@/components/CollectionExhibit";
+import { CollectionGallery } from "@/components/DressGallery";
 
 export default function HomePage() {
   return (
@@ -14,16 +14,7 @@ export default function HomePage() {
       <Navbar />
       <main>
         <EditorialHero />
-        <section id="colecciones" className="collection-section">
-          <div className="section-heading">
-            <div>
-              <p className="section-kicker"><span /> Archivo de autor</p>
-              <h2>Colecciones <em>de autor</em></h2>
-            </div>
-            <p>Tres universos textiles. Explorá las siluetas y los detalles de cada colección.</p>
-          </div>
-          <CollectionExhibit />
-        </section>
+        <CollectionGallery />
         <section id="proceso" className="atelier-feature">
           <div className="atelier-photo">
             <Image src={ATELIER_IMAGES.conciergeAtelier} alt="Sedas y herramientas de trabajo sobre la mesa del atelier" fill sizes="(max-width: 760px) 100vw, 52vw" className="object-cover" />
@@ -41,6 +32,7 @@ export default function HomePage() {
     </div>
   );
 }
+
 
 
 

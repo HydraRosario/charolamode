@@ -6,8 +6,7 @@ export function EditorialHero() {
   return (
     <section className="cover" aria-labelledby="cover-title">
       <div className="cover-copy">
-        <div className="cover-kicker"><span className="cover-rule" /> CHAROLAMODE · Moda de autor</div>
-        <div className="cover-heading">
+<div className="cover-heading">
           <h1 id="cover-title">La elegancia<br />de ser <em>única.</em></h1>
           <p>Alta costura de autor. Diseños a medida que nacen del encuentro entre tu identidad y el oficio artesanal del taller.</p>
           <div className="cover-actions">
@@ -16,7 +15,7 @@ export function EditorialHero() {
         </div>
         <Link href="#colecciones" className="cover-scroll"><ArrowDown size={16} strokeWidth={1.4} /> Deslizá para descubrir</Link>
       </div>
-      <div className="cover-image">
+      <div className="cover-image" style={{ backgroundImage: "url(/images/agata_01.jpg)" }}>
         <Image src="/images/agata_01.jpg" alt="Vestido de alta costura marfil de la colección Ágata" fill priority sizes="(max-width: 760px) 100vw, 54vw" className="cover-photo" />
         <div className="cover-caption">
           <div><span>Editorial 01</span><strong>Ágata</strong></div>
@@ -26,5 +25,6 @@ export function EditorialHero() {
     </section>
   );
 }
+
 
 

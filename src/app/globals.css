@@ -197,3 +197,79 @@ body {
 .brand-light { color: #f7f4ef; }
 .brand-light .brand-mark { background: #1c1817; color: #f7f4ef; }
 .brand-name { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .18em; }
+
+/* Galería de vestidos */
+.cover-copy { position: relative; justify-content: center; }
+.cover-scroll { position: absolute; bottom: 30px; left: clamp(30px, 4.2vw, 76px); }
+.cover-image { background-size: cover; background-position: center; }
+.cover-image::before { content: ""; position: absolute; inset: -20px; background: inherit; filter: blur(24px); }
+.cover-photo { object-fit: contain; object-position: center; }
+.collection-index { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 28px; border-bottom: 1px solid #d8cabe; }
+.collection-index a { display: inline-flex; align-items: center; gap: 12px; border: 1px solid #cbbbad; padding: 10px 16px; color: #542631; font-size: 13px; transition: background .2s; }
+.collection-index a:hover { background: #eee3d7; }
+.collection-index small, .gallery-number { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #793342; }
+.gallery-group { padding-top: 56px; scroll-margin-top: 88px; }
+.gallery-group + .gallery-group { margin-top: 64px; border-top: 1px solid #d8cabe; }
+.gallery-group-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 24px; }
+.gallery-group-heading h3 { font-family: var(--font-serif); font-size: clamp(48px, 5.5vw, 88px); line-height: .95; letter-spacing: -.045em; }
+.gallery-group-heading > p { font-size: 14px; color: #65564e; }
+.dress-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(16px, 2.1vw, 36px); }
+.dress-card-link { display: block; }
+.dress-photo { position: relative; aspect-ratio: 3 / 4; background: #e6ded4; overflow: hidden; }
+.dress-photo img { transition: transform .5s ease; }
+.dress-card-link:hover .dress-photo img { transform: scale(1.025); }
+.dress-index { position: absolute; top: 12px; left: 12px; background: #f8f5ef; padding: 6px 9px; color: #542631; font-size: 10px; letter-spacing: .1em; }
+.dress-open { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; display: grid; place-items: center; background: #f8f5ef; color: #542631; border-radius: 50%; }
+.dress-card-info { display: flex; justify-content: space-between; align-items: end; gap: 8px; border-bottom: 1px solid #d8cabe; padding: 12px 0; }
+.dress-card-info p { font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: #793342; }
+.dress-card-info h3 { font-family: var(--font-serif); font-size: clamp(30px, 3vw, 48px); line-height: 1.05; }
+.dress-detail-link { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: #642b37; white-space: nowrap; }
+@media (max-width: 1000px) { .dress-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+ .dress-grid { grid-template-columns: 1fr; gap: 28px; }
+ .gallery-group-heading { align-items: start; flex-direction: column; }
+ .gallery-group { padding-top: 35px; }
+ .cover-scroll { display: none; }
+}
+
+.piece-page { padding: 32px clamp(24px, 4.2vw, 76px) 80px; max-width: 1600px; margin: auto; }
+.piece-back { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: #642b37; margin-bottom: 24px; }
+.piece-layout { display: grid; grid-template-columns: 52% 48%; background: #eee6dc; }
+.piece-photo { position: relative; min-height: clamp(480px, 62vw, 850px); background: #ddd3c7; }
+.piece-copy { padding: clamp(28px, 5vw, 90px); display: flex; flex-direction: column; align-items: start; justify-content: center; }
+.piece-copy h1, .process-copy h2 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -.05em; line-height: .95; }
+.piece-copy h1 { font-size: clamp(64px, 8vw, 130px); margin-top: 20px; }
+.piece-subtitle { font-family: var(--font-serif); font-style: italic; font-size: 30px; color: #793342; margin-top: 12px; }
+.piece-intro, .process-copy > p:not(.section-kicker) { line-height: 1.7; color: #594941; margin: 20px 0; }
+.process-sheet { display: grid; grid-template-columns: 42% 58%; margin: 70px 0 20px; border: 1px solid #d8cabe; }
+.sketch-panel { background: #f0e8dc; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fashion-sketch { width: min(100%, 340px); height: auto; }
+.sketch-panel > p { font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: #65564e; }
+.process-copy { padding: clamp(28px, 5vw, 80px); }
+.process-copy h2 { font-size: clamp(42px, 5vw, 80px); margin: 14px 0 24px; }
+.process-copy h2 em { color: #793342; }
+.process-copy h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: #793342; border-top: 1px solid #d8cabe; padding-top: 16px; margin-top: 18px; }
+.process-copy ul { list-style: disc; padding-left: 20px; color: #594941; line-height: 1.8; margin: 10px 0; }
+.process-copy .sample-note { font-size: 12px; font-style: italic; }
+@media (max-width: 760px) {
+ .piece-layout, .process-sheet { grid-template-columns: 1fr; }
+ .piece-photo { min-height: 0; aspect-ratio: 3 / 4; }
+ .process-sheet { margin-top: 36px; }
+}
+
+.footer-identity { display: block; }
+.footer-instagram { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #ffffff40; }
+.footer-credits { margin-top: 18px; font-size: 12px; line-height: 1.8; color: #cfc2b4; }
+.footer-credits a { color: #f7f4ef; text-decoration: underline; text-underline-offset: 3px; }
+
+.cover-photo { height: calc(100% - 55px) !important; }
+.cover-caption { background: #493a34; padding: 6px clamp(24px, 3vw, 52px); align-items: center; }
+.cover-caption > div { display: flex; align-items: baseline; gap: 12px; }
+.cover-caption strong { font-size: 25px; }
+.cover-caption a { width: 34px; height: 34px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dress-card { animation: card-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    @keyframes card-enter { from { opacity: .65; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  }
+}

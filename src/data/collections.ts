@@ -9,6 +9,10 @@ export interface DressPiece {
   craftNotes: string;
   image: string;
   detailImage?: string;
+  story: string;
+  techniques: string[];
+  sketch: "column" | "volume" | "drape" | "tailored";
+  color: string;
 }
 
 export interface Collection {
@@ -22,198 +26,85 @@ export interface Collection {
   pieces: DressPiece[];
 }
 
-/**
- * WhatsApp del atelier (+54 9 3412 14-9334)
- */
 export const WHATSAPP_NUMBER = "5493412149334";
-
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 export const ATELIER_IMAGES = {
-  heroMain:
-    "/images/agata_01.jpg",
+  heroMain: "/images/agata_01.jpg",
   heroDetail: "/images/atelier_drapeado.jpg",
   sewingStudio: "/images/proceso_encaje.jpg",
   patternDrafting: "/images/proceso_seda.jpg",
   atelierSalon: "/images/atelier_salon.jpg",
   atelierDrapeado: "/images/atelier_drapeado.jpg",
   conciergeAtelier: "/images/atelier_concierge.jpg",
-  silkTexture:
-    "/images/atelier_drapeado.jpg",
+  silkTexture: "/images/atelier_drapeado.jpg",
 };
+
+type Sketch = DressPiece["sketch"];
+type Reference = [string, string, string, Sketch, string, string, string[], string[]];
+
+function pieces(prefix: string, items: Reference[]): DressPiece[] {
+  return items.map(([name, image, silhouette, sketch, color, story, techniques, materials], index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return {
+      id: `${prefix.toLowerCase()}-${number}`,
+      name, image, silhouette, sketch, color, story, techniques, materials,
+      code: `CH-${prefix}-${number}`,
+      atelierHours: "Confección a medida",
+      description: `Estudio de silueta ${silhouette.toLowerCase()} para la colección, con atención al movimiento y a la construcción del vestido.`,
+      craftNotes: "Pruebas de calce y terminaciones manuales.",
+    };
+  });
+}
+const ref = (id: number) => `/images/referencias/${id}.jpg`;
 
 export const COLLECTIONS: Collection[] = [
   {
-    slug: "galactica",
-    number: "01",
-    name: "Galáctica",
-    subtitle: "Siluetas Escultóricas & Alta Costura Nocturna",
-    season: "Colección de Autor",
-    concept:
-      "Inspirada en la geometría orbital y la luz sobre superficies metálicas. Cortes arquitectónicos que acompañan el movimiento natural del cuerpo con caída fluida y estructura interna invisible.",
+    slug: "galactica", number: "01", name: "Galáctica", season: "Colección de autor",
+    subtitle: "Geometría, brillo y siluetas nocturnas",
+    concept: "Una exploración de la luz sobre superficies oscuras, con líneas precisas y detalles que evocan órbitas.",
     heroImage: "/images/galactica_01.jpg",
-    pieces: [
-      {
-        id: "gal-01",
-        name: "Nebula I",
-        code: "CH-GAL-01",
-        silhouette: "Escultórica Estructurada",
-        atelierHours: "52h de taller",
-        description:
-          "Vestido largo de silueta arquitectónica con falda metálica estructurada y corsetería interior anatómica.",
-        materials: [
-          "Lurex plisado de alta densidad",
-          "Forrería en seda natural",
-          "Ballenas flexibles de alta costura",
-        ],
-        craftNotes: "Confección artesanal a medida en 3 pruebas de taller.",
-        image:
-          "/images/galactica_01.jpg",
-        detailImage: ATELIER_IMAGES.conciergeAtelier,
-      },
-      {
-        id: "gal-02",
-        name: "Eclipse Nocturno",
-        code: "CH-GAL-02",
-        silhouette: "Drapeado Asimétrico",
-        atelierHours: "40h de taller",
-        description:
-          "Pieza de gala con drapeado asimétrico en escote y caída envolvente hasta el suelo.",
-        materials: ["Crepé de seda pesado", "Terminaciones cosidas a mano"],
-        craftNotes: "Moldería exclusiva trazada sobre maniquí según medidas.",
-        image:
-          "/images/kaotica_01.jpg",
-        detailImage: ATELIER_IMAGES.patternDrafting,
-      },
-      {
-        id: "gal-03",
-        name: "Órbita Líquida",
-        code: "CH-GAL-03",
-        silhouette: "Columna Fluida",
-        atelierHours: "36h de taller",
-        description:
-          "Diseño de noche con espalda protagonista y juego de luces sobre satén líquido.",
-        materials: ["Satén duchesse", "Cierre invisible oculto"],
-        craftNotes: "Disponible para adaptación de largo y escote en atelier.",
-        image:
-          "/images/agata_02.jpg",
-        detailImage: ATELIER_IMAGES.sewingStudio,
-      },
-    ],
+    pieces: pieces("GAL", [
+      ["Nebula", "/images/galactica_01.jpg", "Escultórica", "tailored", "#34313c", "Una silueta imaginada a partir de la luz que recorre una estructura metálica.", ["Corsetería interna", "Plisado", "Montaje de piezas"], ["Lurex", "Seda"]],
+      ["Eclipse", ref(5197764), "Volumen nocturno", "volume", "#292238", "El contraste entre un cuerpo oscuro y una falda amplia inspira este estudio de noche.", ["Entretelado", "Fruncido", "Dobladillo manual"], ["Organza", "Crepé"]],
+      ["Órbita", ref(28609630), "Columna brillante", "column", "#907454", "Los reflejos cálidos sobre una superficie brillante sugieren una línea vertical continua.", ["Bordado aplicado", "Corte al hilo"], ["Tul bordado", "Forrería"]],
+      ["Zenit", ref(1655842), "Línea asimétrica", "drape", "#353139", "El diseño parte de un escote diagonal que conduce la mirada hacia el movimiento de la falda.", ["Drapeado", "Costura invisible"], ["Crepé", "Tul"]],
+      ["Prisma", ref(30743669), "Hombros estructurados", "tailored", "#30292c", "Una geometría de planos y hombros pronunciados articula el volumen superior.", ["Moldería estructurada", "Entretelado"], ["Mikado", "Crepé"]],
+      ["Solsticio", ref(34421445), "Columna bordada", "column", "#702b3d", "La luz dorada sobre un tono profundo guía el ritmo de los detalles.", ["Bordado a mano", "Corte al hilo"], ["Tul", "Seda"]],
+    ]),
   },
   {
-    slug: "kaotica",
-    number: "02",
-    name: "Kaótica",
-    subtitle: "Vanguardia Textil & Volumen Orgánico",
-    season: "Colección de Autor",
-    concept:
-      "Una exploración del movimiento libre y el contraste entre la rigidez del patronaje clásico y la rebeldía de las capas superpuestas. Cada vestido celebra la asimetría irrepetible.",
+    slug: "kaotica", number: "02", name: "Kaótica", season: "Colección de autor",
+    subtitle: "Volumen, asimetría y movimiento",
+    concept: "Capas, diagonales y formas orgánicas se encuentran en una colección de volúmenes expresivos.",
     heroImage: "/images/kaotica_01.jpg",
-    pieces: [
-      {
-        id: "kao-01",
-        name: "Tormenta de Tul",
-        code: "CH-KAO-01",
-        silhouette: "Volumen Arquitectónico",
-        atelierHours: "60h de taller",
-        description:
-          "Vestido de gran volumen con superposición de capas orgánicas y cintura entallada.",
-        materials: [
-          "Tul de seda multicapa",
-          "Organza cristal",
-          "Entretela de sastrería",
-        ],
-        craftNotes: "Más de 60 horas de armado y modelado directo sobre maniquí.",
-        image:
-          "/images/kaotica_01.jpg",
-        detailImage: ATELIER_IMAGES.sewingStudio,
-      },
-      {
-        id: "kao-02",
-        name: "Vértigo Esmeralda",
-        code: "CH-KAO-02",
-        silhouette: "Corte Diagonal",
-        atelierHours: "44h de taller",
-        description:
-          "Cortes diagonales que generan tensión visual y elongan la figura en cada paso.",
-        materials: ["Gasa georgette", "Tafetán de seda tornasolado"],
-        craftNotes: "Pieza numerada confeccionada bajo cita previa.",
-        image: "/images/kaotica_02.jpg",
-        detailImage: ATELIER_IMAGES.atelierDrapeado,
-      },
-      {
-        id: "kao-03",
-        name: "Fractura Textil",
-        code: "CH-KAO-03",
-        silhouette: "Escultural & Etérea",
-        atelierHours: "48h de taller",
-        description:
-          "Estructura escultórica superior combinada con caída etérea en capas.",
-        materials: ["Mikado de seda", "Crepé italiano"],
-        craftNotes: "Ajuste anatómico personalizado en atelier.",
-        image: "/images/atelier_drapeado.jpg",
-        detailImage: ATELIER_IMAGES.conciergeAtelier,
-      },
-    ],
+    pieces: pieces("KAO", [
+      ["Tormenta", "/images/kaotica_01.jpg", "Volumen orgánico", "volume", "#592d42", "Un volumen en expansión da origen a una falda construida en capas.", ["Modelado sobre maniquí", "Superposición"], ["Tul", "Organza"]],
+      ["Vértigo", "/images/kaotica_02.jpg", "Corte diagonal", "drape", "#315548", "Una diagonal marca el punto de partida para una silueta de tensión orgánica.", ["Corte diagonal", "Drapeado"], ["Tafetán", "Gasa"]],
+      ["Fulgor", ref(15215490), "Volumen en movimiento", "volume", "#ad2674", "El color intenso y la amplitud del movimiento definen este estudio de volumen.", ["Fruncido", "Montaje de capas"], ["Tul", "Organza"]],
+      ["Carmesí", ref(35096455), "Falda escultórica", "volume", "#a6384c", "Los pliegues amplios nacen de una búsqueda de contraste entre cuerpo y falda.", ["Plisado", "Moldería de volumen"], ["Mikado", "Seda"]],
+      ["Pulso", ref(33928337), "Drapeado fluido", "drape", "#b52e33", "Una línea continua acompaña el gesto del cuerpo y se abre hacia el bajo.", ["Drapeado al bies", "Costura invisible"], ["Satén", "Crepé"]],
+      ["Aura", ref(40529853), "Capas etéreas", "drape", "#d2c5b6", "Las capas ligeras se superponen como un marco alrededor de la silueta.", ["Superposición", "Dobladillo fino"], ["Gasa", "Organza"]],
+    ]),
   },
   {
-    slug: "agata",
-    number: "03",
-    name: "Ágata",
-    subtitle: "Pureza Mineral & Seda Líquida",
-    season: "Colección de Autor",
-    concept:
-      "Trazos limpios inspirados en las vetas naturales de la piedra ágata. Superficies satinadas, costuras francesas y caídas al bies que abrazan el cuerpo sin esfuerzo.",
+    slug: "agata", number: "03", name: "Ágata", season: "Colección de autor",
+    subtitle: "Sedas, líneas puras y tonos minerales",
+    concept: "Una colección de superficies suaves y líneas depuradas inspirada en las vetas de la piedra ágata.",
     heroImage: "/images/agata_01.jpg",
-    pieces: [
-      {
-        id: "aga-01",
-        name: "Veta Rosa",
-        code: "CH-AGA-01",
-        silhouette: "Al Bies Clásico",
-        atelierHours: "38h de taller",
-        description:
-          "Vestido largo cortado al bies con brillo satinado sutil y espalda descubierta.",
-        materials: ["Charmeuse de seda pura", "Bies artesanal"],
-        craftNotes: "Corte al bies calibrado para caída perfecta.",
-        image: "/images/agata_02.jpg",
-        detailImage: ATELIER_IMAGES.conciergeAtelier,
-      },
-      {
-        id: "aga-02",
-        name: "Cuarzo Marfil",
-        code: "CH-AGA-02",
-        silhouette: "Columna Drapeada",
-        atelierHours: "42h de taller",
-        description:
-          "Línea depurada de alta costura con drapeado asimétrico y caída columnar.",
-        materials: ["Crepé marocain", "Forrería respirable de seda"],
-        craftNotes: "Confección íntegra en atelier con prueba de calce.",
-        image: "/images/agata_01.jpg",
-        detailImage: ATELIER_IMAGES.patternDrafting,
-      },
-      {
-        id: "aga-03",
-        name: "Obsidiana",
-        code: "CH-AGA-03",
-        silhouette: "Minimalismo Estructural",
-        atelierHours: "46h de taller",
-        description:
-          "Vestido de gala minimalista pensado para brillar desde la pureza del corte.",
-        materials: ["Satén pesado", "Terminaciones invisibles"],
-        craftNotes: "Diseño adaptable a paleta de color en entrevista.",
-        image: "/images/galactica_01.jpg",
-        detailImage: ATELIER_IMAGES.atelierSalon,
-      },
-    ],
+    pieces: pieces("AGA", [
+      ["Cuarzo", "/images/agata_01.jpg", "Columna drapeada", "drape", "#d8c5a7", "La caída suave de una veta mineral inspira los pliegues que recorren el cuerpo.", ["Drapeado al bies", "Costura francesa"], ["Seda", "Crepé"]],
+      ["Veta Rosa", "/images/agata_02.jpg", "Línea al bies", "column", "#c5998a", "Un brillo rosado y una espalda abierta dan forma a una línea de continuidad.", ["Corte al bies", "Terminación manual"], ["Charmeuse", "Seda"]],
+      ["Nácar", ref(37728714), "Columna satinada", "column", "#d6c5ae", "La luminosidad de una superficie nacarada guía la elección de una caída limpia.", ["Corte al bies", "Costura francesa"], ["Satén", "Forrería"]],
+      ["Alba", ref(31974729), "Escote limpio", "tailored", "#dfcdb4", "Un escote de líneas simples deja que la textura y la luz definan el conjunto.", ["Moldería de cuerpo", "Acabado invisible"], ["Crepé", "Seda"]],
+      ["Ámbar", ref(36751538), "Drapeado cálido", "drape", "#ba8753", "Los tonos cálidos del ámbar inspiran un drapeado envolvente y ligero.", ["Drapeado", "Corte al bies"], ["Gasa", "Satén"]],
+      ["Perla", ref(34846758), "Caída fluida", "column", "#913c44", "Un estudio de caída y abertura lateral pensado para acompañar el paso.", ["Corte al bies", "Dobladillo manual"], ["Satén", "Forrería"]],
+    ]),
   },
 ];
 
 export function getCollectionBySlug(slug: string): Collection | undefined {
-  return COLLECTIONS.find((c) => c.slug === slug);
+  return COLLECTIONS.find(collection => collection.slug === slug);
 }
-
-
