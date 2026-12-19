@@ -31,8 +31,8 @@ export default function HomePage() {
           <div className="atelier-copy">
             <p className="section-kicker"><span /> El oficio</p>
             <h2>El arte de <em>hacer a medida.</em></h2>
-            <p>Desde la primera conversación hasta la última prueba, cada pieza se construye alrededor de tu silueta. Moldería, selección de textiles y confección artesanal en el atelier.</p>
-            <Link href="/atelier" className="editorial-text-link">Conocer el atelier <ArrowUpRight size={17} /></Link>
+            <p>Desde la primera conversación hasta la última prueba, cada pieza se construye alrededor de tu silueta. Moldería, selección de textiles y confección artesanal en el taller.</p>
+            <Link href="/atelier" className="editorial-text-link">Conocer el taller <ArrowUpRight size={17} /></Link>
           </div>
         </section>
         <div id="turnos" className="turnos-wrap"><PrivateSalonSection /></div>
@@ -41,5 +41,6 @@ export default function HomePage() {
     </div>
   );
 }
+
 
 

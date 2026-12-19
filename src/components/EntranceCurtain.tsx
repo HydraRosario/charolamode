@@ -44,7 +44,7 @@ export function EntranceCurtain() {
           >
             <BrandLogo variant="light" size="lg" />
             <span className="text-[9px] uppercase tracking-[0.38em] text-[#B69B74]">
-              Alta Costura · Atelier
+              CHAROLAMODE
             </span>
           </motion.div>
         </motion.div>
@@ -52,4 +52,5 @@ export function EntranceCurtain() {
     </AnimatePresence>
   );
 }
+
 

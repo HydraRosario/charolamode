@@ -187,3 +187,13 @@ body {
  .exhibit-panel { padding: 24px; gap: 26px; }
  .exhibit-story h3 { font-size: 64px; }
 }
+
+.brand-lockup { display: inline-flex; align-items: center; gap: 12px; color: #261b19; }
+.brand-mark { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--font-serif); font-weight: 600; line-height: 1; letter-spacing: -.09em; padding-right: .08em; border: 1px solid #9b7e5270; }
+.brand-mark-sm { width: 45px; height: 45px; font-size: 25px; }
+.brand-mark-md { width: 60px; height: 60px; font-size: 34px; }
+.brand-mark-lg { width: 80px; height: 80px; font-size: 45px; }
+.brand-dark .brand-mark { background: #fffaf3; color: #261b19; }
+.brand-light { color: #f7f4ef; }
+.brand-light .brand-mark { background: #1c1817; color: #f7f4ef; }
+.brand-name { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .18em; }

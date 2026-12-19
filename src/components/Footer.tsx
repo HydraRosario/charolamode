@@ -14,6 +14,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/15">
           <div className="md:col-span-5 space-y-6">
             <BrandLogo variant="light" size="md" />
+            <a className="inline-block text-sm text-white/75 hover:text-white" href="https://www.instagram.com/charolamode/" target="_blank" rel="noopener noreferrer">Instagram · @charolamode</a>
             <p className="font-serif text-xl md:text-2xl font-light text-white/85 max-w-sm leading-relaxed">
               Moda creativa y alta costura de autor. Cada pieza nace de una
               entrevista privada y un trabajo artesanal a medida.
@@ -40,7 +41,7 @@ export function Footer() {
 
           <div className="md:col-span-4 space-y-4">
             <h3 className="text-[10px] uppercase tracking-[0.25em] text-[#B69B74]">
-              Atelier &amp; Turnos Privados
+              Taller &amp; Turnos privados
             </h3>
             <p className="text-sm font-light text-white/75 leading-relaxed">
               Atención exclusiva con cita previa para toma de medidas, selección
@@ -59,14 +60,14 @@ export function Footer() {
                 href="/atelier"
                 className="inline-flex items-center px-2 py-2.5 text-[10px] uppercase tracking-[0.22em] text-white/70 hover:text-white transition-colors"
               >
-                Conocer el Atelier →
+                Conocer el taller →
               </Link>
             </div>
           </div>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/50 tracking-wide">
-          <p>© 2026 Atelier — Alta Costura de Autor.</p>
+          <p>© 2026 CHAROLAMODE.</p>
           <p className="uppercase tracking-[0.2em] text-[10px] text-[#B69B74]/80">
             Atención Exclusiva con Cita Previa
           </p>
@@ -75,4 +76,5 @@ export function Footer() {
     </footer>
   );
 }
+
 

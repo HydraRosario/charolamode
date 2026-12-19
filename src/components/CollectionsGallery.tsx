@@ -22,7 +22,7 @@ export function CollectionsGallery() {
     : activeCollection.heroImage;
   const mainAlt = activePiece
     ? `${activePiece.name} — Colección ${activeCollection.name}`
-    : `Colección ${activeCollection.name} — Atelier`;
+    : `Colección ${activeCollection.name} — CHAROLAMODE`;
 
   const handleSelectCollection = (idx: number) => {
     setActiveIndex(idx);
@@ -221,4 +221,5 @@ export function CollectionsGallery() {
     </div>
   );
 }
+
 

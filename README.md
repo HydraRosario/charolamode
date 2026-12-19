@@ -1,6 +1,6 @@
-# Atelier de alta costura
+# CHAROLAMODE
 
-Sitio editorial con portada, archivo interactivo de colecciones, páginas de lookbook y consultas por WhatsApp.
+Sitio editorial de la marca CHAROLAMODE con portada, archivo interactivo de colecciones, páginas de lookbook y consultas por WhatsApp.
 
 ## Desarrollo
 
@@ -19,4 +19,5 @@ npm run build
 ```
 
 El contenido de las colecciones y el número de WhatsApp se configuran en `src/data/collections.ts`. Las fotografías y fuentes se sirven desde `public`. Revisar los datos e imágenes de muestra antes de publicar.
+
 

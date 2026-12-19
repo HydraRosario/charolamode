@@ -3,13 +3,13 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Atelier — Alta Costura de Autor",
+  title: "CHAROLAMODE — Moda de autor",
   description:
-    "Atelier de alta costura y moda creativa . Colecciones de autor Galáctica, Kaótica y Ágata. Confección a medida con cita previa.",
+    "Moda de autor y confección a medida. Colecciones de autor Galáctica, Kaótica y Ágata. Confección a medida con cita previa.",
   openGraph: {
-    title: "Atelier — Alta Costura de Autor",
+    title: "CHAROLAMODE — Moda de autor",
     description:
-      "Piezas irrepetibles diseñadas y confeccionadas a medida en el atelier.",
+      "Piezas irrepetibles diseñadas y confeccionadas a medida en el taller.",
     locale: "es_AR",
     type: "website",
   },
@@ -29,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+
 
 
 

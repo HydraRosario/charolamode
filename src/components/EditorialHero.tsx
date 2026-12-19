@@ -6,10 +6,10 @@ export function EditorialHero() {
   return (
     <section className="cover" aria-labelledby="cover-title">
       <div className="cover-copy">
-        <div className="cover-kicker"><span className="cover-rule" /> Atelier de alta costura</div>
+        <div className="cover-kicker"><span className="cover-rule" /> CHAROLAMODE · Moda de autor</div>
         <div className="cover-heading">
           <h1 id="cover-title">La elegancia<br />de ser <em>única.</em></h1>
-          <p>Alta costura de autor. Diseños a medida que nacen del encuentro entre tu identidad y el oficio artesanal del atelier.</p>
+          <p>Alta costura de autor. Diseños a medida que nacen del encuentro entre tu identidad y el oficio artesanal del taller.</p>
           <div className="cover-actions">
             <Link href="#colecciones" className="editorial-button">Explorar colecciones <ArrowUpRight size={17} strokeWidth={1.5} /></Link>
           </div>
@@ -26,4 +26,5 @@ export function EditorialHero() {
     </section>
   );
 }
+
 

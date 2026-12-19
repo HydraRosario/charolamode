@@ -25,7 +25,7 @@ const PILLARS = [
 
 export default function AtelierPage() {
   const whatsappUrl = buildWhatsAppUrl(
-    "Hola, me gustaría conocer el atelier y coordinar un turno privado para diseñar un vestido a medida."
+    "Hola, me gustaría conocer el taller y coordinar un turno privado para diseñar un vestido a medida."
   );
 
   return (
@@ -40,7 +40,7 @@ export default function AtelierPage() {
               Maison &amp; Oficio
             </p>
             <h1 className="font-serif text-5xl sm:text-6xl font-light leading-tight">
-              El <span className="italic text-[#8C6D46]">atelier</span>
+              El <span className="italic text-[#8C6D46]">taller</span>
             </h1>
           </div>
           <div className="lg:col-span-5">
@@ -132,4 +132,5 @@ export default function AtelierPage() {
     </div>
   );
 }
+
 
