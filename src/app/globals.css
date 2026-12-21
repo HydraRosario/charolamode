@@ -26,7 +26,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -340,3 +340,8 @@ body:has(.look-dialog[open]) { overflow: hidden; }
  .social-caption { flex-direction: column; gap: 4px; }
  .social-badge { top: 6px; left: 6px; font-size: 9px; padding: 4px 6px; }
 }
+
+
+/* El desplazamiento usa el comportamiento nativo del navegador. */
+.look-dialog { overflow-y: auto; overscroll-behavior-y: contain; }
+html { scroll-behavior: auto; }

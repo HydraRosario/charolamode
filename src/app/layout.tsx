@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,13 +22,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={"h-full antialiased"}
     >
       <body className="min-h-full flex flex-col bg-[#F7F4EF] text-[#1C1817]">
-        <SmoothScrollProvider>
-          {children}
-        </SmoothScrollProvider>
+        {children}
       </body>
     </html>
   );
 }
+
 
 
 
