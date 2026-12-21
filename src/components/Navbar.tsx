@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { BrandLogo } from "./BrandLogo";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { ATELIER_IMAGES, COLLECTIONS } from "@/data/collections";
+import { ATELIER_IMAGES } from "@/data/collections";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -36,7 +36,7 @@ export function Navbar() {
           <div className="menu-top"><BrandLogo variant="light" size="sm" /><button type="button" onClick={() => setOpen(false)} aria-label="Cerrar menú"><X size={26} /></button></div>
           <nav className="menu-links">
             <Link href="/" onClick={() => setOpen(false)}>Inicio <ArrowUpRight /></Link>
-            {COLLECTIONS.map(col => <Link key={col.slug} href={`/colecciones/${col.slug}`} onClick={() => setOpen(false)}>{col.name} <ArrowUpRight /></Link>)}
+            <Link href="/#colecciones" onClick={() => setOpen(false)}>Galería <ArrowUpRight /></Link>
             <Link href="/atelier" onClick={() => setOpen(false)}>El taller <ArrowUpRight /></Link>
             <Link href="/#turnos" onClick={() => setOpen(false)}>Reservar cita <ArrowUpRight /></Link>
           </nav>
@@ -46,5 +46,6 @@ export function Navbar() {
     </>
   );
 }
+
 
 

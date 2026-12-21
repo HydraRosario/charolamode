@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 import { CopyrightYear } from "./CopyrightYear";
-import { COLLECTIONS, buildWhatsAppUrl } from "@/data/collections";
+import { buildWhatsAppUrl } from "@/data/collections";
 
 export function Footer() {
   const conciergeUrl = buildWhatsAppUrl(
@@ -26,18 +26,7 @@ export function Footer() {
             <h3 className="text-[10px] uppercase tracking-[0.25em] text-[#B69B74]">
               Colecciones
             </h3>
-            <ul className="space-y-2.5 text-sm font-light">
-              {COLLECTIONS.map((col) => (
-                <li key={col.slug}>
-                  <Link
-                    href={`/colecciones/${col.slug}`}
-                    className="text-white/80 hover:text-[#B69B74] transition-colors"
-                  >
-                    {col.number} — {col.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <ul className="space-y-2.5 text-sm font-light"><li><Link href="/#colecciones" className="text-white/80 hover:text-[#B69B74]">Explorar galería</Link></li></ul>
           </div>
 
           <div className="md:col-span-4 space-y-4">
@@ -78,6 +67,7 @@ export function Footer() {
     </footer>
   );
 }
+
 
 
 

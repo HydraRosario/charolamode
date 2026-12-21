@@ -273,3 +273,70 @@ body {
     @keyframes card-enter { from { opacity: .65; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   }
 }
+
+/* Portada editorial */
+.intro-cover { display: grid; grid-template-columns: 38% 62%; background: #f4efe7; }
+.intro-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 4.2vw, 76px); }
+.intro-copy h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(58px, 6.2vw, 110px); line-height: .92; letter-spacing: -.055em; color: #261b19; }
+.intro-copy h1 em { color: #793342; font-weight: 400; }
+.intro-copy > p { margin-top: 24px; max-width: 390px; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.65; color: #584941; }
+.intro-scroll { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; font-size: 13px; font-weight: 500; color: #642b37; }
+.intro-scroll-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #793342; border-radius: 50%; transition: background .2s, color .2s; }
+.intro-scroll:hover .intro-scroll-icon { background: #793342; color: white; }
+.intro-photo { position: relative; aspect-ratio: 3 / 2; background: #d9d1c6; }
+.intro-image { object-fit: contain; }
+
+/* Muro de diseños */
+.social-gallery { max-width: 1600px; }
+.gallery-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #d8cabe; padding-bottom: 20px; margin-bottom: 22px; }
+.gallery-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.gallery-filters button { border: 1px solid #cbbbad; padding: 9px 16px; color: #542631; font-size: 13px; cursor: pointer; }
+.gallery-filters button[aria-pressed="true"] { background: #592735; border-color: #592735; color: #fff8ef; }
+.gallery-count { font-size: 12px; color: #65564e; white-space: nowrap; }
+.social-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; }
+.social-card-button { display: block; width: 100%; text-align: left; cursor: pointer; }
+.social-photo { position: relative; aspect-ratio: 4 / 5; background: #e6ded4; overflow: hidden; }
+.social-photo img { transition: transform .45s ease; }
+.social-card-button:hover img { transform: scale(1.025); }
+.social-badge { position: absolute; top: 10px; left: 10px; background: #f8f5ef; color: #542631; padding: 5px 9px; font-size: 10px; }
+.social-open { position: absolute; bottom: 10px; right: 10px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #f8f5ef; color: #542631; }
+.social-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 5px; border-bottom: 1px solid #d8cabe; padding: 9px 0; }
+.social-caption > span { font-family: var(--font-serif); font-size: clamp(23px, 2vw, 34px); line-height: 1; }
+.social-caption small { font-size: 10px; color: #793342; }
+.look-dialog { position: fixed; inset: 0; margin: auto; width: min(1050px, calc(100% - 32px)); max-height: min(90dvh, 900px); padding: 0; border: 1px solid #cbbbad; background: #f8f5ef; color: #261b19; overflow: auto; }
+.look-dialog::backdrop { background: #211915bb; backdrop-filter: blur(4px); }
+body:has(.look-dialog[open]) { overflow: hidden; }
+.dialog-close { position: sticky; float: right; top: 12px; right: 12px; margin: 12px 12px -52px 0; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #cbbbad; background: #f8f5ef; border-radius: 50%; cursor: pointer; z-index: 2; }
+.dialog-content { display: grid; grid-template-columns: 48% 52%; }
+.dialog-visual { background: #eee6dc; }
+.dialog-photo { position: relative; aspect-ratio: 4 / 5; background: #ddd3c7; }
+.dialog-sketch { display: flex; align-items: center; gap: 15px; padding: 12px; }
+.dialog-sketch .fashion-sketch { width: 90px; }
+.dialog-sketch span { color: #65564e; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+.dialog-copy { padding: clamp(24px, 3.5vw, 55px); }
+.dialog-copy h2 { font-family: var(--font-serif); font-size: clamp(48px, 5vw, 80px); line-height: .95; margin-top: 14px; }
+.dialog-copy h3 { margin-top: 18px; padding-top: 14px; border-top: 1px solid #d8cabe; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #793342; }
+.dialog-copy > p:not(.gallery-number):not(.piece-subtitle), .dialog-copy ul { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #594941; }
+.dialog-copy ul { list-style: disc; padding-left: 18px; }
+.dialog-copy .sample-note { font-style: italic; }
+.dialog-actions, .dialog-navigation { display: flex; flex-wrap: wrap; gap: 14px; }
+.dialog-navigation { justify-content: space-between; border-top: 1px solid #d8cabe; margin-top: 24px; padding-top: 15px; }
+.dialog-navigation button { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; color: #642b37; }
+@media (max-width: 1000px) { .social-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+ .intro-cover { grid-template-columns: 1fr; }
+ .intro-copy { padding: 32px 24px; }
+ .intro-copy h1 { font-size: clamp(55px, 11vw, 80px); }
+ .intro-copy > p { margin-top: 15px; }
+ .intro-scroll { margin-top: 18px; }
+ .dialog-content { grid-template-columns: 1fr; }
+ .dialog-photo { max-height: 50dvh; }
+ .dialog-sketch .fashion-sketch { width: 65px; }
+}
+@media (max-width: 600px) {
+ .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+ .gallery-toolbar { align-items: flex-start; flex-direction: column; }
+ .gallery-filters button { padding: 8px 11px; }
+ .social-caption { flex-direction: column; gap: 4px; }
+ .social-badge { top: 6px; left: 6px; font-size: 9px; padding: 4px 6px; }
+}
